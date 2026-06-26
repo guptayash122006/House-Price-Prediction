@@ -21,3 +21,25 @@ df = pd.read_csv("House_Price_Unclean_Dataset.csv")
 # print(df["Area_in_Marla"].describe())
 
 # print(df[["price" ,"Area_in_Marla"]].corr())
+
+
+# print(df["property_type"].describe())
+# print(df["city"].describe())
+# print(df["purpose"].describe())
+
+
+# print(df[["city" , "price"]].corr())
+# print(df[["price" , "property_type"]].corr())
+# print(df[["price" ,"purpose"]].corr())
+# print(df.groupby("purpose")["price"].mean())
+# print(df.groupby("purpose")["price"].median())
+
+print(df["city"].value_counts())
+print(df.groupby("city")["price"].mean())
+
+print(df)
+# plt.bar(counts.index , counts.values)
+# plt.xlabel("Purpose")
+# plt.ylabel("Count")
+# plt.title("Purpose Distribution")
+# plt.show()
