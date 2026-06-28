@@ -34,12 +34,20 @@ df = pd.read_csv("House_Price_Unclean_Dataset.csv")
 # print(df.groupby("purpose")["price"].mean())
 # print(df.groupby("purpose")["price"].median())
 
-print(df["city"].value_counts())
-print(df.groupby("city")["price"].mean())
+# print(df["city"].value_counts())
+# print(df.groupby("city")["price"].mean())
 
-print(df)
+# print(df)
 # plt.bar(counts.index , counts.values)
 # plt.xlabel("Purpose")
 # plt.ylabel("Count")
 # plt.title("Purpose Distribution")
 # plt.show()
+
+# print(df[df["bedrooms"]==0].value_counts().sort_values())
+# print(df["bedrooms"].value_counts())
+df.drop_duplicates(inplace=True)
+
+print(df.shape)
+
+print(df[df.isnull().any(axis=1)].shape)
