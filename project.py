@@ -1,6 +1,7 @@
 import numpy as np 
 import pandas as pd
 import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
 
 df = pd.read_csv("House_Price_Unclean_Dataset.csv")
 # print(df.price.sort_values(ascending=False).head())
@@ -51,3 +52,5 @@ df.drop_duplicates(inplace=True)
 print(df.shape)
 
 print(df[df.isnull().any(axis=1)].shape)
+
+x_train , x_test , y_train , y_test = train_test_split(x , y, test_size = 0.2 , random_state=42)
